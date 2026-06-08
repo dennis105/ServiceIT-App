@@ -1,0 +1,465 @@
+﻿<Window x:Class="ServiceIT.ClientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="ClientWindow" Height="700" Width="1200" WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        Background="Transparent" FontFamily="Consolas">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="TextBox.Static.Border" Color="#FFABAdB3"/>
+        <SolidColorBrush x:Key="TextBox.MouseOver.Border" Color="#FF7EB4EA"/>
+        <SolidColorBrush x:Key="TextBox.Focus.Border" Color="#FF569DE5"/>
+        <Style x:Key="TextBoxStyle1" TargetType="{x:Type TextBox}">
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource TextBox.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="AllowDrop" Value="true"/>
+            <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
+            <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" CornerRadius="10,10,10,10">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsInactiveSelectionHighlightEnabled" Value="true"/>
+                        <Condition Property="IsSelectionActive" Value="false"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="SelectionBrush" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="FocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="2" StrokeDashArray="1 2" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" SnapsToDevicePixels="true" StrokeThickness="1"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
+        <SolidColorBrush x:Key="Button.Static.Border" Color="#FF707070"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FFBEE6FD"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF3C7FB1"/>
+        <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FFC4E5F6"/>
+        <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF2C628B"/>
+        <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
+        <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
+        <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
+        <Style x:Key="ButtonStyle1" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" CornerRadius="10,10,10,10">
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="#33C4F1BE"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="#C4F1BE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="#77C4F1BE"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="#C4F1BE"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FocusVisual1">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="2" StrokeDashArray="1 2" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" SnapsToDevicePixels="true" StrokeThickness="1"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="Button.Static.Background1" Color="#FFDDDDDD"/>
+        <SolidColorBrush x:Key="Button.Static.Border1" Color="#FF707070"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Background1" Color="#FFBEE6FD"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Border1" Color="#FF3C7FB1"/>
+        <SolidColorBrush x:Key="Button.Pressed.Background1" Color="#FFC4E5F6"/>
+        <SolidColorBrush x:Key="Button.Pressed.Border1" Color="#FF2C628B"/>
+        <SolidColorBrush x:Key="Button.Disabled.Background1" Color="#FFF4F4F4"/>
+        <SolidColorBrush x:Key="Button.Disabled.Border1" Color="#FFADB2B5"/>
+        <SolidColorBrush x:Key="Button.Disabled.Foreground1" Color="#FF838383"/>
+        <Style x:Key="ButtonStyle2" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual1}"/>
+            <Setter Property="Background" Value="{StaticResource Button.Static.Background1}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border1}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" RenderTransformOrigin="0.5,0.5">
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="TextBox.Static.Border1" Color="#FFABAdB3"/>
+        <SolidColorBrush x:Key="TextBox.MouseOver.Border1" Color="#FF7EB4EA"/>
+        <SolidColorBrush x:Key="TextBox.Focus.Border1" Color="#FF569DE5"/>
+        <Style x:Key="PasswordBoxStyle1" TargetType="{x:Type PasswordBox}">
+            <Setter Property="PasswordChar" Value="●"/>
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource TextBox.Static.Border1}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="AllowDrop" Value="true"/>
+            <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
+            <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type PasswordBox}">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" CornerRadius="10,10,10,10">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsInactiveSelectionHighlightEnabled" Value="true"/>
+                        <Condition Property="IsSelectionActive" Value="false"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="SelectionBrush" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="{x:Type ScrollBar}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollBar}">
+                        <Grid Background="Transparent">
+                            <Track x:Name="PART_Track" IsDirectionReversed="true">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="{x:Type Thumb}">
+                                                <Border Background="#C4F1BE" CornerRadius="5" Margin="2" MinHeight="30"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#525B76" CornerRadius="30">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="1" Margin="20,60,20,20">
+                <Grid Name="gridServices" Visibility="Visible">
+                    <StackPanel Margin="30,0,0,0">
+                        <TextBlock Text="CE OFERIM NOI" Foreground="White" FontSize="30" FontWeight="Bold"/>
+                        <TextBlock Text="Serviciile noastre" Foreground="#A9B2C3" FontSize="25" FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <ScrollViewer Margin="0,100,0,20" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl Name="icServices" HorizontalAlignment="Center">
+
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Center" MaxWidth="850"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Margin="15" Width="220" Height="250" Background="Transparent" BorderThickness="3" BorderBrush="#C4F1BE" Style="{DynamicResource ButtonStyle1}" Click="btnDynamicService_Click" Tag="{Binding ServiceName}">
+
+                                        <Grid Margin="10">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Grid.Row="0" Text="{Binding ServiceName}" Foreground="White" FontSize="18" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,5,0,15"/>
+
+                                            <TextBlock Grid.Row="1" Text="{Binding Description}" Foreground="#A9B2C3" FontSize="14" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top"/>
+
+                                            <TextBlock Grid.Row="2" Text="{Binding BasePrice, StringFormat={}{0:N0} Lei}" Foreground="#C4F1BE" FontSize="24" FontWeight="Bold" TextAlignment="Center" Margin="0,15,0,10"/>
+                                        </Grid>
+
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid Name="gridStatus" Margin="30" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="STATUS COMENZI" Foreground="White" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <DataGrid Name="dgClientOrders" IsReadOnly="True" Height="200" AutoGenerateColumns="False" Background="#3E455A" Foreground="Black" RowBackground="#C4F1BE" AlternatingRowBackground="#A9B2C3">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Dispozitiv" Width="200" Binding="{Binding DeviceModel}"/>
+                                <DataGridTextColumn Header="Descriere Problemă" Width="*" Binding="{Binding ProblemDescription}"/>
+                                <DataGridTextColumn Header="Status" Width="150" Binding="{Binding Status}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock Text="MESAJE ȘI NOTIFICĂRI" Foreground="White" FontSize="20" FontWeight="Bold" Margin="0,30,0,10"/>
+
+                        <DataGrid Name="dgNotifications" IsReadOnly="True" Height="150" AutoGenerateColumns="False" Background="#3E455A" Foreground="Black" RowBackground="#C4F1BE" AlternatingRowBackground="#A9B2C3">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Data" Width="140" Binding="{Binding CreatedAt, StringFormat=dd/MM/yyyy HH:mm}"/>
+                                <DataGridTextColumn Header="Mesaj" Width="*" Binding="{Binding Message}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Name="gridProfile" Margin="30" Visibility="Collapsed">
+                    <TextBlock Text="PROFILUL MEU" Foreground="White" FontSize="30" FontWeight="Bold" Margin="40,60,0,0" VerticalAlignment="Top"/>
+                    <TextBlock Text="Gestionează datele și istoricul contului tău" Foreground="#C4F1BE" FontSize="18" FontWeight="Bold" Margin="40,100,0,0" VerticalAlignment="Top"/>
+
+                    <Grid Margin="40,160,40,80">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Date Personale" Foreground="White" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Prenume:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                            <TextBox Name="txtProfileFirstName" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,10" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+
+                            <TextBlock Text="Nume:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                            <TextBox Name="txtProfileLastName" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,10" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+
+                            <TextBlock Text="Județ:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                            <TextBox Name="txtProfileCounty" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,10" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+
+                            <TextBlock Text="Localitate:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                            <TextBox Name="txtProfileCity" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Contact și Securitate" Foreground="White" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Email (Nu poate fi modificat):" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                            <TextBox Name="txtProfileEmail" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,10" Background="#3E455A" Foreground="#C4F1BE" IsReadOnly="True" Style="{DynamicResource TextBoxStyle1}"/>
+
+                            <TextBlock Text="Telefon:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                            <TextBox Name="txtProfilePhone" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,10" Background="#3E455A" Foreground="#C4F1BE" PreviewTextInput="txtPhone_PreviewTextInput" Style="{DynamicResource TextBoxStyle1}"/>
+
+                            <TextBlock Text="Actualizează Parola:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                            <TextBox Name="txtProfilePassword" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Name="btnSaveProfile" Content="SALVEAZĂ MODIFICĂRILE" Height="50" Width="300" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10" Background="#C4F1BE" Foreground="#3E455A" FontWeight="Bold" FontSize="18" Click="btnSaveProfile_Click" Style="{DynamicResource ButtonStyle1}"/>
+                </Grid>
+
+                <Grid Name="gridOrder" Visibility="Collapsed">
+                    <Button Content="ÎNAPOI LA SERVICII" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0,0,0" Background="Transparent" Foreground="#C4F1BE" BorderThickness="0" FontWeight="Bold" FontSize="20" Click="btnBackToServices_Click" Style="{DynamicResource ButtonStyle1}"/>
+
+                    <TextBlock Text="PLASARE COMANDĂ" Foreground="White" FontSize="30" FontWeight="Bold" Margin="10,60,0,0"/>
+                    <TextBlock Name="txtSelectedService" Text="Serviciu ales: " Foreground="#C4F1BE" FontSize="20" FontWeight="Bold" Margin="10,100,0,0"/>
+
+                    <Grid Margin="10,140,10,80">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Date de Contact" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10,0,0,0"/>
+
+                            <Grid Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Prenume:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                                    <TextBox Name="txtClientFirstName" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Nume:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                                    <TextBox Name="txtClientLastName" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Telefon:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                                    <TextBox Name="txtPhone" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Email:" Foreground="#A9B2C3" FontSize="14" Margin="10,5,0,0"/>
+                                    <TextBox Name="txtEmail" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Text="Metoda de Predare" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10,0,0,0"/>
+                            <StackPanel Margin="30,5,0,0">
+                                <RadioButton Name="rbCourier" Content="Curier (preluare de acasă)" Foreground="White" FontSize="14" FontWeight="Bold" IsChecked="True" Checked="DeliveryMethod_Switched"/>
+                                <RadioButton Name="rbStore" Content="Predare personală la una dintre locații" Foreground="White" FontSize="14" FontWeight="Bold" Margin="0,5,0,0" Checked="DeliveryMethod_Switched"/>
+                            </StackPanel>
+
+                            <StackPanel Name="panelAddress">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Județ:" Foreground="#A9B2C3" FontSize="14"  Margin="10,10,0,0"/>
+                                        <TextBox Name="txtCounty" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Localitate:" Foreground="#A9B2C3" FontSize="14"  Margin="10,10,0,0"/>
+                                        <TextBox Name="txtCity" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                                    </StackPanel>
+                                </Grid>
+                                
+                                <TextBlock Text="Adresa Exactă (Strada, Nr, Bloc, Cod Poștal):" Foreground="#A9B2C3" FontSize="14" Margin="10,10,0,0"/>
+                                <TextBox Name="txtExactAddress" Height="60" TextWrapping="Wrap" VerticalContentAlignment="Top" Padding="5" FontSize="14" FontWeight="Bold" Margin="5,5,0,0" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+                            </StackPanel>
+                            
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Detalii Echipament" Foreground="White" FontSize="20" FontWeight="Bold" Margin="5,0,0,0"/>
+
+                            <TextBlock Text="Marca și modelul dispozitivului:" Foreground="#A9B2C3" FontSize="14" Margin="5,5,0,5"/>
+                            <TextBox Name="txtDeviceModel" Height="35" VerticalContentAlignment="Center" FontSize="14" FontWeight="Bold" Background="#3E455A" Foreground="#C4F1BE" Style="{DynamicResource TextBoxStyle1}"/>
+
+                            <TextBlock Text="Descrie problema:" Foreground="#A9B2C3" FontSize="14" Margin="5,5,0,5"/>
+                            <TextBox Name="txtProblemDescription" Height="287" VerticalContentAlignment="Top" FontSize="14" FontWeight="Bold" Background="#3E455A" Foreground="#C4F1BE" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Padding="5,5,0,0" Style="{DynamicResource TextBoxStyle1}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Name="btnSubmit" Content="TRIMITE" Height="50" Width="400" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,15" Background="#C4F1BE" Foreground="#3E455A" FontWeight="Bold" FontSize="18" Click="btnSubmit_Click" Style="{DynamicResource ButtonStyle1}"/>
+                </Grid>
+            </Grid>
+
+            <Button Grid.Column="1" Name="btnClose" Content="❌" Width="40" Margin="0,15,10,0" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" BorderThickness="0" FontSize="20" FontWeight="Bold" Foreground="#C4F1BE" Click="btnClose_Click" Style="{DynamicResource ButtonStyle2}"/>
+
+            <Border Grid.Column="0" Background="#3E455A" CornerRadius="30,0,0,30">
+                <StackPanel>
+                    <TextBlock Text="Service" Foreground="#C4F1BE" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,25,0,50"/>
+
+                    <Button Name="btnServices" Content="SERVICII" Height="50" Margin="30,80,30,0" Background="Transparent" Foreground="#C4F1BE" BorderThickness="3" BorderBrush="#C4F1BE" FontSize="20" FontWeight="Bold" Click="btnServices_Click" Style="{DynamicResource ButtonStyle1}"/>
+                    <Button Name="btnStatus" Content="STATUS COMENZI" Height="50" Margin="30,20,30,0" Background="Transparent" Foreground="#C4F1BE" BorderThickness="3" BorderBrush="#C4F1BE" FontSize="20" FontWeight="Bold" Click="btnStatus_Click" Style="{DynamicResource ButtonStyle1}"/>
+                    <Button Name="btnProfile" Content="PROFIL UTILIZATOR" Height="50" Margin="30,20,30,0" Background="Transparent" Foreground="#C4F1BE" BorderThickness="3" BorderBrush="#C4F1BE" FontSize="20" FontWeight="Bold" Click="btnProfile_Click" Style="{DynamicResource ButtonStyle1}"/>
+
+                </StackPanel>
+            </Border>
+
+            <Button Name="btnLogOut" Content="DECONECTARE" Height="80" Margin="30,0,30,25" VerticalAlignment="Bottom" Background="Transparent" Foreground="#C4F1BE" BorderThickness="3" BorderBrush="#C4F1BE" FontSize="20" FontWeight="Bold" Click="btnLogOut_Click" Style="{DynamicResource ButtonStyle1}"/>
+        </Grid>
+    </Border>
+</Window>
